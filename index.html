@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horse Gambling</title>
+  </head>
+  <body>
+    <main class="selector">
+      <h1 class="titulo-juego">HORSE GAMBLING</h1>
+      <p id="saldo" class="saldo"></p>
+
+      <div class="carrusel">
+        <button id="lateralAnterior" class="lateral" aria-label="Caballo anterior">
+          <img id="imgAnterior" src="" alt="" />
+          <span id="nombreAnterior"></span>
+        </button>
+
+        <!-- Tarjeta principal: img + h2 + p (requisito de la práctica) -->
+        <div id="container" class="caballo-card">
+          <span id="dorsal" class="dorsal"></span>
+          <img id="caballoImagen" src="" alt="" />
+          <h2 id="titulo"></h2>
+          <p id="descripcion"></p>
+          <p id="cuota" class="cuota"></p>
+          <div class="apuestas">
+            <button class="btn-pixel apuesta" data-cantidad="5">5 €</button>
+            <button class="btn-pixel apuesta" data-cantidad="10">10 €</button>
+            <button class="btn-pixel apuesta" data-cantidad="20">20 €</button>
+          </div>
+        </div>
+
+        <button id="lateralSiguiente" class="lateral" aria-label="Caballo siguiente">
+          <img id="imgSiguiente" src="" alt="" />
+          <span id="nombreSiguiente"></span>
+        </button>
+      </div>
+
+      <nav class="navegacion">
+        <button id="btnAnterior" class="btn-pixel flecha" aria-label="Anterior">◀</button>
+        <span id="contador"></span>
+        <button id="btnSiguiente" class="btn-pixel flecha" aria-label="Siguiente">▶</button>
+      </nav>
+
+      <p id="mensaje" class="mensaje">Elige tu caballo y haz tu apuesta</p>
+    </main>
+
+    <!-- Pantalla de carrera -->
+    <div id="carrera" class="carrera oculto">
+      <div id="pista" class="pista">
+        <div id="carriles" class="carriles"></div>
+        <div class="panel-carrera">
+          <p id="textoCarrera"></p>
+          <button id="btnVolver" class="btn-pixel oculto">VOLVER</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

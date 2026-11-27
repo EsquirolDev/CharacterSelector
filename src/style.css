@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  color: #fff;
+  background: repeating-linear-gradient(90deg, #2e7d32 0 48px, #388e3c 48px 96px);
+}
+
+img {
+  image-rendering: pixelated; /* pixel art nítido al escalar */
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ============ SELECTOR ============ */
+.selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.titulo-juego {
+  margin: 0;
+  font-size: 26px;
+  text-shadow: 4px 4px 0 #000;
+}
+
+.saldo {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 12px;
+  background: #000;
+  border: 4px solid #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.carrusel {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.caballo-card {
+  --color: #1f6b45;
+  position: relative;
+  width: 380px;
+  padding: 28px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  background: #1b1b2f;
+  border: 8px solid var(--color);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.dorsal {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  background: var(--color);
+  border-right: 4px solid #000;
+  border-bottom: 4px solid #000;
+}
+
+#caballoImagen {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+#titulo {
+  margin: 0;
+  font-size: 20px;
+  text-shadow: 3px 3px 0 var(--color);
+}
+
+#descripcion {
+  margin: 0;
+  min-height: 40px;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.cuota {
+  margin: 0;
+  font-size: 10px;
+  color: #ffd54f;
+}
+
+.apuestas {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-pixel {
+  flex: 1;
+  padding: 12px 8px;
+  font-family: inherit;
+  font-size: 10px;
+  color: #fff;
+  background: #333;
+  border: 4px solid #fff;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+}
+
+.btn-pixel:hover {
+  background: var(--color, #555);
+}
+
+.btn-pixel:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.lateral {
+  width: 150px;
+  height: 260px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 9px;
+  color: #fff;
+  background: #1b1b2f;
+  border: 6px solid #555;
+  box-shadow: 6px 6px 0 #000;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.lateral:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.lateral img {
+  width: 100%;
+}
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+}
+
+.flecha {
+  flex: none;
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+.mensaje {
+  min-height: 20px;
+  max-width: 520px;
+  margin: 0;
+  padding: 10px;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 800px) {
+  .lateral {
+    display: none;
+  }
+
+  .caballo-card {
+    width: 90vw;
+  }
+}
+
+/* ============ CARRERA ============ */
+.carrera {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+
+/* La pista mantiene la proporción de pista.png (1686 x 933) */
+.pista {
+  position: relative;
+  width: min(100vw, calc(100vh * 1686 / 933));
+  aspect-ratio: 1686 / 933;
+  background: url('/sprites/pista.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Zona de tierra de la imagen: del 31,8 % al 94,6 % de alto */
+.carriles {
+  position: absolute;
+  top: 31.8%;
+  left: 0;
+  right: 0;
+  height: 62.8%;
+  display: flex;
+  flex-direction: column;
+}
+
+.carril {
+  position: relative;
+  flex: 1;
+}
+
+.carril.elegido {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.corredor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 120%;
+}
+
+.corredor.ganador {
+  filter: drop-shadow(0 0 6px #ffd54f) drop-shadow(0 0 6px #ffd54f);
+}
+
+.panel-carrera {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+  white-space: nowrap;
+  background: #000;
+  border: 4px solid #fff;
+  box-shadow: 6px 6px 0 #000;
+}
+
+.panel-carrera p {
+  margin: 0;
+}
